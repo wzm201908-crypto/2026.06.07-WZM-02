@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王志敏 — 电商视觉设计师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-soft: #F4F7FF;
+      --bg-card: #FFFFFF;
+      --text: #030712;
+      --text-muted: #6B7280;
+      --accent: #0066FF;
+      --accent-light: #3B8BFF;
+      --accent-glow: rgba(0, 102, 255, 0.18);
+      --accent-warm: #00C6FF;
+      --border: rgba(0,0,0,0.07);
+      --gray-block: #E8EDF5;
+      --gray-block-dark: #D1DAE8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: color 0.3s;
+      position: relative;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 0.5rem 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 4vw;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero-deco {
+      position: absolute;
+      right: -5%;
+      top: 10%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 800px;
+      max-height: 800px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-deco-2 {
+      position: absolute;
+      left: -10%;
+      bottom: -20%;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(0,198,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-line {
+      position: absolute;
+      top: 0;
+      left: 35%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      pointer-events: none;
+    }
+    .hero-line-2 {
+      position: absolute;
+      top: 0;
+      left: 70%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content {
+      padding: 6rem 0;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      padding: 0.5rem 1rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 100px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .hero h1 .accent {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .accent::after {
+      content: '';
+      position: absolute;
+      bottom: 0.05em;
+      left: -0.05em;
+      right: -0.05em;
+      height: 0.15em;
+      background: var(--accent-glow);
+      z-index: -1;
+      border-radius: 2px;
+    }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3.5rem;
+    }
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .hero-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img-block {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/5;
+      background: var(--gray-block);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(0,102,255,0.04) 100%);
+    }
+    .hero-img-label {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.9);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+    }
+    .hero-slant {
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(12deg);
+      width: 60px;
+      height: 200px;
+      background: var(--accent);
+      opacity: 0.15;
+      border-radius: 4px;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 4vw;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .scroll-hint-line {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { width: 40px; opacity: 0.4; }
+      50% { width: 60px; opacity: 1; }
+    }
+
+    /* Section */
+    section { padding: 8rem 4vw; position: relative; }
+
+    .section-header {
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    .section-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(5rem, 10vw, 8rem);
+      font-weight: 700;
+      color: var(--gray-block);
+      line-height: 1;
+      position: absolute;
+      top: -0.5em;
+      left: -0.1em;
+      z-index: 0;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+    .section-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-tag::before {
+      content: '';
+      width: 32px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* About */
+    .about {
+      background: var(--bg-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-block {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--gray-block);
+      border-radius: 4px;
+      position: relative;
+    }
+    .about-img-block::after {
+      content: 'WORK REPORT';
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.9);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+    }
+    .about-img-deco {
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+    .about-text { position: relative; z-index: 1; }
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.9;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      transition: all 0.3s ease;
+    }
+    .exp-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    }
+    .exp-year {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .exp-body h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+    .exp-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Portfolio */
+    .portfolio {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .portfolio-desc {
+      max-width: 500px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .p-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--gray-block);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .p-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.1);
+    }
+    .p-item .p-img {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--gray-block) 0%, var(--gray-block-dark) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .p-item .p-img::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(0,102,255,0.2);
+      border-radius: 50%;
+    }
+    .p-item .p-img::after {
+      content: '';
+      position: absolute;
+      top: 2.15rem;
+      right: 2.15rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .p-meta {
+      position: relative;
+      z-index: 1;
+    }
+    .p-meta h3 {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .p-meta span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .p-xl { grid-column: span 7; grid-row: span 2; min-height: 500px; }
+    .p-lg { grid-column: span 5; grid-row: span 1; min-height: 240px; }
+    .p-wide { grid-column: span 8; min-height: 300px; }
+    .p-tall { grid-column: span 4; grid-row: span 2; min-height: 500px; }
+    .p-sm { grid-column: span 4; min-height: 240px; }
+
+    /* Showcase */
+    .showcase {
+      background: var(--bg-soft);
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+    .showcase-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: slideTrack 25s linear infinite;
+      width: max-content;
+    }
+    .showcase-track:hover { animation-play-state: paused; }
+    .showcase-block {
+      width: 380px;
+      height: 260px;
+      background: linear-gradient(135deg, var(--gray-block) 0%, var(--gray-block-dark) 100%);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .showcase-block::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(0,102,255,0.15);
+      border-radius: 50%;
+    }
+    .showcase-block .sb-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.9);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    @keyframes slideTrack {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Philosophy */
+    .philosophy {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .phil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .phil-card {
+      padding: 3rem 2rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .phil-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0,102,255,0.08);
+    }
+    .phil-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .phil-card:hover::before {
+      transform: scaleX(1);
+    }
+    .phil-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--gray-block);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.04em;
+    }
+    .phil-card h3 {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .phil-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* CTA / Footer */
+    .footer-cta {
+      background: var(--bg-soft);
+      text-align: center;
+      padding: 10rem 4vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .footer-cta h2 {
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-cta h2 .accent {
+      color: var(--accent);
+    }
+    .footer-cta p {
+      color: var(--text-muted);
+      max-width: 450px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      font-size: 1.05rem;
+    }
+    .footer-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px var(--accent-glow);
+    }
+
+    footer {
+      padding: 3rem 4vw;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .copyright {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.96);
+      z-index: 200;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-inner {
+      width: 80vw;
+      max-width: 900px;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--gray-block) 0%, var(--gray-block-dark) 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-inner span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--text);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .phil-grid { grid-template-columns: 1fr; }
+      .p-xl, .p-lg, .p-wide, .p-tall, .p-sm { grid-column: span 6 !important; grid-row: span 1 !important; min-height: 240px !important; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 5rem 5vw; }
+      .hero-stats { flex-direction: column; gap: 2rem; }
+      .p-xl, .p-lg, .p-wide, .p-tall, .p-sm { grid-column: span 12 !important; }
+      .section-header { flex-direction: column; }
+      .section-num { font-size: 4rem; top: -0.3em; }
+      .footer-links { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">WZM<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#work">作品</a></li>
+      <li><a href="#philosophy">思路</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">联系我</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-deco"></div>
+    <div class="hero-deco-2"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line-2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">电商视觉设计师</div>
+        <h1>
+          王志敏<br>
+          <span class="accent">Wang Zhimin</span>
+        </h1>
+        <p class="hero-desc">
+          4年天猫驻场设计经验，专注电商视觉全链路设计。从首页策略到活动KV，从主图优化到AI增效，用设计驱动业务增长。
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">4+</span>
+            <span class="hero-stat-label">年驻场经验</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">50+</span>
+            <span class="hero-stat-label">场活动/年</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">100%</span>
+            <span class="hero-stat-label">交付准时率</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-block">
+          <div class="hero-img-label">Portfolio Preview</div>
+        </div>
+        <div class="hero-slant"></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-block">
+          <div class="about-img-deco"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <div class="section-num">01</div>
+          <div class="section-tag">About</div>
+          <h2 class="section-title">工作经历</h2>
+        </div>
+        <p>
+          <strong>2021年至今</strong>，就职于品牌营销部/新品策略相关内容。2022年开始接手IOT线的驻场设计，期间负责经手过多家店铺，目前主要负责<strong>天猫官方旗舰店</strong>的设计工作，同时支持大促及运营落地。
+        </p>
+        <p>
+          积极参与业务，让我从单纯根据需求作图，到主动了解业务需求寻求转化，也因此逐渐获得团队伙伴的深度信赖。
+        </p>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-year">2021</div>
+            <div class="exp-body">
+              <h4>品牌营销部 / 新品策略</h4>
+              <p>负责新品上市视觉策略与传播物料设计</p>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2022</div>
+            <div class="exp-body">
+              <h4>IOT线驻场设计</h4>
+              <p>接手天猫旗舰店，负责店铺日常与大促活动全链路设计</p>
+            </div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-year">2023</div>
+            <div class="exp-body">
+              <h4>首页策略升级 / AI增效探索</h4>
+              <p>推动页面策略回归产品价值，引入AI工具提升主图产出效率</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="work">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-tag">Selected Works</div>
+        <h2 class="section-title">项目展示</h2>
+        <p class="portfolio-desc">覆盖店铺首页、活动KV、主图优化、直播间场景、线下物料等全链路电商视觉设计。</p>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="p-item p-xl" data-title="店铺首页展示">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>店铺首页展示</h3>
+            <span>首页 / 主图 / 推广 / 直播间 / 活动页</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-lg" data-title="活动KV">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>活动KV</h3>
+            <span>3D场景 / 节日营销 / 大促视觉</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-lg" data-title="页面策略">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>页面策略升级</h3>
+            <span>回归产品 · 价值表达</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-wide" data-title="活动KV合集">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>活动KV合集</h3>
+            <span>天猫品类日 / 年货节 / 开学季</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-tall" data-title="天猫精灵8周年">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>天猫精灵8周年</h3>
+            <span>年货节主视觉</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-sm" data-title="主图优化">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>主图优化</h3>
+            <span>数据驱动 / 场景化表达</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-sm" data-title="AI增效">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>AI增效实践</h3>
+            <span>文生图 / 图生图 / 点击率提升</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-sm" data-title="新品详情">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>新品详情 / 媒介传播</h3>
+            <span>产品卖点可视化</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-wide" data-title="直播间场景">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>直播间场景</h3>
+            <span>组件模块 / 智能对象 / AI增效</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-lg" data-title="线下物料">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>线下物料</h3>
+            <span>易拉宝 / 海报 / 展台 / 单页</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-item p-lg" data-title="设计思路">
+        <div class="p-img">
+          <div class="p-meta">
+            <h3>设计思路 & 心得</h3>
+            <span>品类日 / 开学季 / 资源库沉淀</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Strip -->
+  <section class="showcase">
+    <div class="showcase-track">
+      <div class="showcase-block"><span class="sb-label">首页设计</span></div>
+      <div class="showcase-block"><span class="sb-label">活动KV</span></div>
+      <div class="showcase-block"><span class="sb-label">3D场景</span></div>
+      <div class="showcase-block"><span class="sb-label">主图优化</span></div>
+      <div class="showcase-block"><span class="sb-label">AI增效</span></div>
+      <div class="showcase-block"><span class="sb-label">新品详情</span></div>
+      <div class="showcase-block"><span class="sb-label">直播间</span></div>
+      <div class="showcase-block"><span class="sb-label">线下物料</span></div>
+      <!-- Duplicate -->
+      <div class="showcase-block"><span class="sb-label">首页设计</span></div>
+      <div class="showcase-block"><span class="sb-label">活动KV</span></div>
+      <div class="showcase-block"><span class="sb-label">3D场景</span></div>
+      <div class="showcase-block"><span class="sb-label">主图优化</span></div>
+      <div class="showcase-block"><span class="sb-label">AI增效</span></div>
+      <div class="showcase-block"><span class="sb-label">新品详情</span></div>
+      <div class="showcase-block"><span class="sb-label">直播间</span></div>
+      <div class="showcase-block"><span class="sb-label">线下物料</span></div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy" id="philosophy">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-tag">Philosophy</div>
+        <h2 class="section-title">思考 & 规划</h2>
+      </div>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-card">
+        <div class="phil-num">01</div>
+        <h3>思考方式</h3>
+        <p>学会以STAR原则来分解工作，从单纯根据需求作图，到主动去了解需求背后的目的，主动提出建议驱动业务优化。背景 → 目标 → 行动 → 结果。</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">02</div>
+        <h3>技能学习</h3>
+        <p>自学AI绘画，在ComfyUI的过程中提升了确定问题、解决问题的能力。形成符合自己习惯的工作流程，并逐步引入工作中。自学场景合成技术，并把合成思维带到每一次的设计中。</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">03</div>
+        <h3>成长规划</h3>
+        <p>1. 提升策略思维，成为复合型设计，使设计方案更精准地服务目标；<br>2. 数据更精准地指导设计，明确设计产出与业务指标的关联，用优化和验证结果；<br>3. 深化AI绘画能力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="footer-cta" id="contact">
+    <h2>
+      期待与您的<br>
+      <span class="accent">下一次合作</span>
+    </h2>
+    <p>无论是品牌视觉升级、电商大促策划，还是AI设计提效，欢迎探讨交流。</p>
+    <a href="mailto:wangzhimin@example.com" class="footer-btn">发送邮件</a>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Email</a>
+      <a href="#">Behance</a>
+      <a href="#">Dribbble</a>
+      <a href="#">小红书</a>
+    </div>
+    <p class="copyright">王志敏 — 电商视觉设计师  2025</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-inner">
+      <span>Portfolio Preview</span>
+    </div>
+  </div>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.pageYOffset > 80);
+    });
+
+    // GSAP
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero
+    gsap.from('.hero-tag', { opacity: 0, y: 30, duration: 1, delay: 0.2, ease: 'power3.out' });
+    gsap.from('.hero h1', { opacity: 0, y: 60, duration: 1.2, delay: 0.4, ease: 'power3.out' });
+    gsap.from('.hero-desc', { opacity: 0, y: 40, duration: 1, delay: 0.7, ease: 'power3.out' });
+    gsap.from('.hero-stat', { opacity: 0, y: 30, duration: 0.8, stagger: 0.12, delay: 1, ease: 'power3.out' });
+    gsap.from('.hero-img-block', { opacity: 0, scale: 0.95, duration: 1.2, delay: 0.6, ease: 'power3.out' });
+    gsap.from('.hero-slant', { opacity: 0, x: 40, duration: 1, delay: 0.9, ease: 'power3.out' });
+
+    // Sections
+    document.querySelectorAll('.section-header').forEach(h => {
+      gsap.from([h.querySelector('.section-num'), h.querySelector('.section-tag'), h.querySelector('.section-title')], {
+        scrollTrigger: { trigger: h, start: 'top 85%' },
+        opacity: 0, y: 40, duration: 0.8, stagger: 0.1, ease: 'power3.out'
+      });
+    });
+
+    // About
+    gsap.from('.about-img-block', {
+      scrollTrigger: { trigger: '.about-grid', start: 'top 75%' },
+      opacity: 0, x: -50, duration: 1, ease: 'power3.out'
+    });
+    gsap.from('.about-text > *', {
+      scrollTrigger: { trigger: '.about-grid', start: 'top 70%' },
+      opacity: 0, y: 30, duration: 0.7, stagger: 0.1, ease: 'power3.out'
+    });
+
+    // Portfolio
+    gsap.from('.p-item', {
+      scrollTrigger: { trigger: '.portfolio-grid', start: 'top 80%' },
+      opacity: 0, y: 50, duration: 0.8, stagger: 0.06, ease: 'power3.out'
+    });
+
+    // Philosophy
+    gsap.from('.phil-card', {
+      scrollTrigger: { trigger: '.phil-grid', start: 'top 80%' },
+      opacity: 0, y: 40, duration: 0.8, stagger: 0.12, ease: 'power3.out'
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    document.querySelectorAll('.p-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
